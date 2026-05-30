@@ -1,0 +1,483 @@
+{
+  "run_id": "b41eeeee-28ec-4235-a85d-14bb67e3da7f",
+  "contract_id": "customer_profile_v1",
+  "dataset": "customer_profile",
+  "pipeline": "customer_analytics_pipeline",
+  "status": "FAIL",
+  "findings": [
+    {
+      "check": "schema.missing_column",
+      "severity": "critical",
+      "message": "Expected column 'name' is missing.",
+      "details": {
+        "column": "name",
+        "required": true
+      }
+    },
+    {
+      "check": "schema.new_column",
+      "severity": "warning",
+      "message": "New column 'full_name' appeared in dataset.",
+      "details": {
+        "column": "full_name",
+        "actual_type": "string"
+      }
+    },
+    {
+      "check": "schema.new_column",
+      "severity": "warning",
+      "message": "New column 'phone_number' appeared in dataset.",
+      "details": {
+        "column": "phone_number",
+        "actual_type": "integer"
+      }
+    },
+    {
+      "check": "quality.null_threshold",
+      "severity": "critical",
+      "message": "Column 'email' null rate is above threshold.",
+      "details": {
+        "column": "email",
+        "actual": 0.1,
+        "allowed": 0.01
+      }
+    },
+    {
+      "check": "drift.psi",
+      "severity": "critical",
+      "message": "Column 'age' has severe population stability drift.",
+      "details": {
+        "column": "age",
+        "psi": 11.520610548473101,
+        "kl": 6.769124951458997,
+        "js": 0.29424438618496296,
+        "ks": 0.3999996000003997
+      }
+    },
+    {
+      "check": "drift.kl",
+      "severity": "warning",
+      "message": "Column 'age' has KL-divergence drift.",
+      "details": {
+        "column": "age",
+        "psi": 11.520610548473101,
+        "kl": 6.769124951458997,
+        "js": 0.29424438618496296,
+        "ks": 0.3999996000003997
+      }
+    },
+    {
+      "check": "drift.js",
+      "severity": "warning",
+      "message": "Column 'age' has JS-divergence drift.",
+      "details": {
+        "column": "age",
+        "psi": 11.520610548473101,
+        "kl": 6.769124951458997,
+        "js": 0.29424438618496296,
+        "ks": 0.3999996000003997
+      }
+    },
+    {
+      "check": "drift.ks",
+      "severity": "warning",
+      "message": "Column 'age' has KS-style distribution drift.",
+      "details": {
+        "column": "age",
+        "psi": 11.520610548473101,
+        "kl": 6.769124951458997,
+        "js": 0.29424438618496296,
+        "ks": 0.3999996000003997
+      }
+    },
+    {
+      "check": "anomaly.isolation_forest",
+      "severity": "warning",
+      "message": "Isolation Forest detected anomalous rows.",
+      "details": {
+        "columns": [
+          "age",
+          "phone_number"
+        ],
+        "anomaly_rows": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "count": 5
+      }
+    }
+  ],
+  "metrics": {
+    "metadata": {
+      "pipeline": "customer_analytics_pipeline",
+      "dataset": "customer_profile",
+      "source_uri": "data/customer_profile_current.csv",
+      "columns": {
+        "customer_id": "string",
+        "full_name": "string",
+        "email": "string",
+        "age": "integer",
+        "signup_date": "date",
+        "phone_number": "integer"
+      },
+      "row_count": 10,
+      "observed_at": "2026-05-30T03:54:50.408563+00:00"
+    },
+    "current_profile": {
+      "row_count": 10,
+      "columns": {
+        "customer_id": {
+          "null_rate": 0.0,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "C001",
+              1
+            ],
+            [
+              "C002",
+              1
+            ],
+            [
+              "C003",
+              1
+            ],
+            [
+              "C004",
+              1
+            ],
+            [
+              "C005",
+              1
+            ]
+          ]
+        },
+        "full_name": {
+          "null_rate": 0.0,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "Asha",
+              1
+            ],
+            [
+              "Ravi",
+              1
+            ],
+            [
+              "Meera",
+              1
+            ],
+            [
+              "Kabir",
+              1
+            ],
+            [
+              "Nisha",
+              1
+            ]
+          ]
+        },
+        "email": {
+          "null_rate": 0.1,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "asha@example.com",
+              1
+            ],
+            [
+              "ravi@example.com",
+              1
+            ],
+            [
+              "meera@example.com",
+              1
+            ],
+            [
+              "kabir@example.com",
+              1
+            ],
+            [
+              "",
+              1
+            ]
+          ]
+        },
+        "age": {
+          "null_rate": 0.0,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "25",
+              1
+            ],
+            [
+              "32",
+              1
+            ],
+            [
+              "29",
+              1
+            ],
+            [
+              "79",
+              1
+            ],
+            [
+              "35",
+              1
+            ]
+          ],
+          "mean": 54.1,
+          "stddev": 20.598300900802474,
+          "min": 25.0,
+          "max": 79.0,
+          "histogram": [
+            2,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3,
+            2
+          ]
+        },
+        "signup_date": {
+          "null_rate": 0.0,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "2025-01-10",
+              1
+            ],
+            [
+              "2025-01-12",
+              1
+            ],
+            [
+              "2025-01-13",
+              1
+            ],
+            [
+              "2025-01-14",
+              1
+            ],
+            [
+              "2025-01-15",
+              1
+            ]
+          ]
+        },
+        "phone_number": {
+          "null_rate": 0.0,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "9000000001",
+              1
+            ],
+            [
+              "9000000002",
+              1
+            ],
+            [
+              "9000000003",
+              1
+            ],
+            [
+              "9000000004",
+              1
+            ],
+            [
+              "9000000005",
+              1
+            ]
+          ],
+          "mean": 9000000005.5,
+          "stddev": 2.8722813232690143,
+          "min": 9000000001.0,
+          "max": 9000000010.0,
+          "histogram": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "baseline_profile": {
+      "row_count": 10,
+      "columns": {
+        "customer_id": {
+          "null_rate": 0.0,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "C001",
+              1
+            ],
+            [
+              "C002",
+              1
+            ],
+            [
+              "C003",
+              1
+            ],
+            [
+              "C004",
+              1
+            ],
+            [
+              "C005",
+              1
+            ]
+          ]
+        },
+        "name": {
+          "null_rate": 0.0,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "Asha",
+              1
+            ],
+            [
+              "Ravi",
+              1
+            ],
+            [
+              "Meera",
+              1
+            ],
+            [
+              "Kabir",
+              1
+            ],
+            [
+              "Nisha",
+              1
+            ]
+          ]
+        },
+        "email": {
+          "null_rate": 0.0,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "asha@example.com",
+              1
+            ],
+            [
+              "ravi@example.com",
+              1
+            ],
+            [
+              "meera@example.com",
+              1
+            ],
+            [
+              "kabir@example.com",
+              1
+            ],
+            [
+              "nisha@example.com",
+              1
+            ]
+          ]
+        },
+        "age": {
+          "null_rate": 0.0,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "24",
+              1
+            ],
+            [
+              "31",
+              1
+            ],
+            [
+              "28",
+              1
+            ],
+            [
+              "45",
+              1
+            ],
+            [
+              "34",
+              1
+            ]
+          ],
+          "mean": 35.9,
+          "stddev": 8.104936767180853,
+          "min": 24.0,
+          "max": 52.0,
+          "histogram": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "signup_date": {
+          "null_rate": 0.0,
+          "distinct_count": 10,
+          "top_values": [
+            [
+              "2025-01-10",
+              1
+            ],
+            [
+              "2025-01-12",
+              1
+            ],
+            [
+              "2025-01-13",
+              1
+            ],
+            [
+              "2025-01-14",
+              1
+            ],
+            [
+              "2025-01-15",
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "explanation": "Primary issue: Expected column 'name' is missing. Check=schema.missing_column. Impact: downstream consumers of customer_profile may receive unreliable data. Recommended action: inspect source change, verify contract evolution, and rerun validation after remediation.",
+    "remediation_plan": [
+      "Hold downstream publish and notify data owner for contract review.",
+      "Create provisional contract version and profile new column.",
+      "Open drift investigation and compare against recent source/process changes.",
+      "Quarantine anomalous rows for manual review or replay pipeline from clean checkpoint."
+    ]
+  },
+  "started_at": "2026-05-30T03:54:50.402555+00:00",
+  "finished_at": "2026-05-30T03:54:55.987394+00:00"
+}

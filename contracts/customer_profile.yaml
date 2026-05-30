@@ -1,0 +1,67 @@
+contract_id: customer_profile_v1
+dataset: customer_profile
+pipeline: customer_analytics_pipeline
+owner: data-engineering-team
+version: 1.0.0
+
+source:
+  system: crm_database
+  table: customers
+  ingestion_type: batch
+  frequency: daily
+
+schema:
+  - name: customer_id
+    type: string
+    required: true
+    unique: true
+    nullable: false
+  - name: name
+    type: string
+    required: true
+    nullable: false
+  - name: email
+    type: string
+    required: true
+    nullable: false
+    pattern: "^[^@]+@[^@]+\\.[^@]+$"
+  - name: age
+    type: integer
+    required: false
+    nullable: true
+    min: 0
+    max: 120
+  - name: signup_date
+    type: date
+    required: true
+    nullable: false
+
+quality_rules:
+  null_threshold:
+    customer_id: 0.0
+    email: 0.01
+  duplicate_threshold:
+    customer_id: 0.0
+  row_count:
+    min: 1
+    max: 1000000
+
+freshness:
+  max_delay_hours: 24
+
+drift_rules:
+  schema_drift: alert
+  new_column: warn
+  missing_required_column: fail
+  datatype_change: fail
+  psi_warn: 0.10
+  psi_fail: 0.25
+  kl_warn: 0.10
+  js_warn: 0.08
+  ks_warn: 0.20
+
+alerting:
+  severity: high
+  channels:
+    - console
+

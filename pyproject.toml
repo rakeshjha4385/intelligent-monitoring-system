@@ -1,0 +1,9 @@
+[project]
+name = "intelligent-monitoring-system"
+version = "0.1.0"
+description = "Cloud agnostic data quality, anomaly, drift, contract, and observability monitoring system"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+

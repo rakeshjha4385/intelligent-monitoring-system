@@ -1,0 +1,15 @@
+{
+  "pipeline": "customer_analytics_pipeline",
+  "dataset": "customer_profile",
+  "source_uri": "data/customer_profile_current.csv",
+  "columns": {
+    "customer_id": "string",
+    "full_name": "string",
+    "email": "string",
+    "age": "integer",
+    "signup_date": "date",
+    "phone_number": "integer"
+  },
+  "row_count": 10,
+  "observed_at": "2026-05-30T03:54:50.408563+00:00"
+}
